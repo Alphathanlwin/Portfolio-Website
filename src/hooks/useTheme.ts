@@ -16,7 +16,7 @@ export function useTheme() {
     localStorage.setItem(STORAGE_KEY, theme);
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "light" ? "#f7f4ee" : "#12110f");
+      ?.setAttribute("content", theme === "light" ? "#f7f4ee" : "#08090a");
   }, [theme]);
 
   const toggle = () => setTheme((current) => (current === "dark" ? "light" : "dark"));

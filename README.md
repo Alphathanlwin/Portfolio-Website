@@ -6,11 +6,11 @@ A personal portfolio for an AI engineering student: warm editorial layout, light
 
 - **Light and dark themes** — toggle in the navigation, persisted in local storage, applied before first paint.
 - **Project preview** — a small field-intelligence dashboard built in HTML and CSS in the hero, tied to the AgroGuard work.
-- **Quiet motion** — short scroll reveals and a theme transition, no looping or decorative animation.
+- **Interactive 3D hero** — a dependency-free canvas wireframe sphere with orbit rings, starfield, pointer parallax, drag-to-spin, and reduced-motion support.
 - **Content-driven sections** — About, Engineering Focus, Skills, Certifications, Projects, Timeline, Awards, Currently Exploring, Contact.
 - **Contact form** — EmailJS when keys are present; automatic `mailto:` fallback otherwise.
 - **Accessibility** — reduced-motion support, visible focus rings, semantic landmarks, labelled controls.
-- **Performance** — images lazy-loaded, no 3D runtime and no blocking preloader.
+- **Performance** — images lazy-loaded, one lightweight 2D canvas scene (no WebGL dependency), pauses offscreen.
 
 ## Tech Stack
 
@@ -121,7 +121,7 @@ The Resume links currently point to `/resume.pdf` — add your CV there or updat
 
 - Light and dark palettes are CSS variables in `src/index.css`, mapped to Tailwind v4 utilities with `@theme inline`. `useTheme` writes `data-theme` on `<html>` and a short inline script in `index.html` prevents a flash on load.
 - Shared scroll-reveal logic is in `components/ui/Reveal.tsx`; section headers use `SectionHeading`.
-- The hero preview is plain HTML and CSS, so there is no 3D dependency.
+- The hero scene is drawn with the 2D canvas API in `components/Hero/HeroScene.tsx` — no 3D library, and it stops animating when reduced motion is enabled or the hero is offscreen.
 
 ## Deployment
 

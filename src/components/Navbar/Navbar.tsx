@@ -33,12 +33,12 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
-          scrolled || menuOpen ? "border-line bg-overlay" : "border-transparent"
-        }`}
-      >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
+      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+        <div
+          className={`nav-glass mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 rounded-full px-4 transition-shadow duration-200 sm:px-5 ${
+            scrolled || menuOpen ? "shadow-lg" : ""
+          }`}
+        >
           <a href="#top" className="font-display text-base font-semibold tracking-tight">
             Aung<span className="text-accent">.</span>
           </a>
