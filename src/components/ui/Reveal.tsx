@@ -5,19 +5,18 @@ interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
-  y?: number;
 }
 
-export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) {
+export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const reduced = useReducedMotion();
 
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, y, filter: "blur(6px)" }}
-      whileInView={reduced ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: "easeOut", delay }}
+      initial={reduced ? false : { opacity: 0, y: 10 }}
+      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay }}
     >
       {children}
     </motion.div>

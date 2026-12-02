@@ -1,15 +1,16 @@
 # Aung Thanlwin Oo — Portfolio
 
-A personal portfolio for an AI engineering student: interactive 3D hero, dark editorial layout, motion-driven sections, and a client-side contact form. Built with React 19, TypeScript, Vite, and Tailwind CSS v4.
+A personal portfolio for an AI engineering student: warm editorial layout, light and dark themes, a code-built project preview, and a client-side contact form. Built with React 19, TypeScript, Vite, and Tailwind CSS v4.
 
 ## Features
 
-- **3D hero scene** — React Three Fiber canvas with floating distorted core, wireframe icosphere, orbit rings, stars and sparkles. Lazy-loaded and paused for `prefers-reduced-motion`.
-- **Motion system** — scroll reveals, staggered headline, magnetic buttons, animated nav pill, marquee strips for awards and learning tags.
+- **Light and dark themes** — toggle in the navigation, persisted in local storage, applied before first paint.
+- **Project preview** — a small field-intelligence dashboard built in HTML and CSS in the hero, tied to the AgroGuard work.
+- **Quiet motion** — short scroll reveals and a theme transition, no looping or decorative animation.
 - **Content-driven sections** — About, Engineering Focus, Skills, Certifications, Projects, Timeline, Awards, Currently Exploring, Contact.
 - **Contact form** — EmailJS when keys are present; automatic `mailto:` fallback otherwise.
-- **Accessibility** — reduced-motion support, visible focus rings, semantic landmarks, labelled controls, keyboard-friendly award cards.
-- **Performance** — Three.js split into its own lazy chunk, images lazy-loaded, no blocking preloader.
+- **Accessibility** — reduced-motion support, visible focus rings, semantic landmarks, labelled controls.
+- **Performance** — images lazy-loaded, no 3D runtime and no blocking preloader.
 
 ## Tech Stack
 
@@ -18,7 +19,6 @@ A personal portfolio for an AI engineering student: interactive 3D hero, dark ed
 | Framework | React 19, TypeScript |
 | Build | Vite 8 |
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`) |
-| 3D | Three.js, `@react-three/fiber`, `@react-three/drei` |
 | Motion | Motion (Framer Motion) |
 | Icons | Phosphor Icons, Simple Icons (`react-icons/si`) |
 | Email | EmailJS (`@emailjs/browser`) |
@@ -70,12 +70,12 @@ If any of the three values is missing, the form skips EmailJS and opens the visi
 src/
 ├── App.tsx                 # Section composition
 ├── main.tsx                # React entry point
-├── index.css               # Tailwind theme tokens, keyframes, utilities
+├── index.css               # Theme variables, Tailwind utilities
 ├── components/
-│   ├── Navbar/             # Fixed glass nav, active-section pill, mobile menu
-│   ├── Hero/               # Headline animation + lazy 3D Scene
+│   ├── Navbar/             # Quiet nav, active underline, theme toggle, mobile menu
+│   ├── Hero/               # Headline and code-built project preview
 │   │   ├── Hero.tsx
-│   │   └── Scene.tsx       # React Three Fiber canvas
+│   │   └── HeroPreview.tsx
 │   ├── About/              # Bio and interests
 │   ├── Identity/           # Engineering focus cards
 │   ├── Skills/             # Skill groups with logos
@@ -88,7 +88,7 @@ src/
 │   ├── Footer/
 │   └── ui/                 # Reveal wrapper, SectionHeading
 ├── data/                   # All editable content (see below)
-└── hooks/                  # useActiveSection, useReducedMotion
+└── hooks/                  # useActiveSection, useTheme
 ```
 
 ## Editing Content
@@ -119,9 +119,9 @@ The Resume links currently point to `/resume.pdf` — add your CV there or updat
 
 ## Design Notes
 
-- Colors, fonts, and animations are Tailwind v4 theme tokens in `src/index.css` (`--color-void`, `--color-electric`, `--font-display`, etc.).
+- Light and dark palettes are CSS variables in `src/index.css`, mapped to Tailwind v4 utilities with `@theme inline`. `useTheme` writes `data-theme` on `<html>` and a short inline script in `index.html` prevents a flash on load.
 - Shared scroll-reveal logic is in `components/ui/Reveal.tsx`; section headers use `SectionHeading`.
-- The 3D scene is split out via `React.lazy`, keeping the initial bundle free of Three.js.
+- The hero preview is plain HTML and CSS, so there is no 3D dependency.
 
 ## Deployment
 

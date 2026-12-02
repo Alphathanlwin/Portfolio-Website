@@ -13,7 +13,7 @@ const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 const configured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 
 const inputClass =
-  "w-full rounded-lg border border-line bg-surface/60 px-4 py-3 text-sm text-text-primary outline-none transition-shadow focus:border-electric/50 focus:shadow-[0_0_0_3px_rgba(77,124,255,0.15)]";
+  "w-full rounded-lg border border-line bg-surface-2 px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary focus:border-accent-line";
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
@@ -43,31 +43,28 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-24">
-      <div className="pointer-events-none absolute top-0 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-violet/[0.08] blur-[120px]" />
-
+    <section id="contact" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
             <Reveal>
-              <p className="mono-label mb-4 text-xs text-cyan">Contact</p>
+              <p className="section-index">10 — Contact</p>
             </Reveal>
-            <Reveal delay={0.06}>
-              <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-text-primary sm:text-4xl">
-                Let's build something intelligent.
+            <Reveal delay={0.04}>
+              <h2 className="mt-5 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+                Open to AI engineering roles and collaborations
               </h2>
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal delay={0.08}>
               <p className="mt-5 max-w-sm text-base leading-relaxed text-text-secondary">
-                I'm interested in AI engineering opportunities, internships, collaborations, and
-                ambitious projects.
+                Internships, graduate roles, and projects where applied AI has to work end to end.
               </p>
             </Reveal>
 
-            <Reveal delay={0.18} className="mt-10 flex flex-col gap-3">
+            <Reveal delay={0.12} className="mt-10 flex flex-col gap-3">
               <a
                 href={`mailto:${socials.email}`}
-                className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-cyan"
+                className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
               >
                 <EnvelopeSimple size={16} /> {socials.email}
               </a>
@@ -75,7 +72,7 @@ export default function Contact() {
                 href={socials.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-cyan"
+                className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
               >
                 <GithubLogo size={16} /> GitHub
               </a>
@@ -83,18 +80,18 @@ export default function Contact() {
                 href={socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-cyan"
+                className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
               >
                 <LinkedinLogo size={16} /> LinkedIn
               </a>
             </Reveal>
           </div>
 
-          <Reveal delay={0.12}>
-            <form onSubmit={handleSubmit} className="glass rounded-2xl p-7 sm:p-8">
-              <div className="space-y-5">
+          <Reveal delay={0.08}>
+            <form onSubmit={handleSubmit} className="surface-card p-6 sm:p-8">
+              <div className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="mono-label mb-2 block text-[11px] text-text-tertiary">
+                  <label htmlFor="name" className="mb-2 block text-xs text-text-secondary">
                     Name
                   </label>
                   <input
@@ -108,7 +105,7 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="mono-label mb-2 block text-[11px] text-text-tertiary">
+                  <label htmlFor="email" className="mb-2 block text-xs text-text-secondary">
                     Email
                   </label>
                   <input
@@ -122,7 +119,7 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="message" className="mono-label mb-2 block text-[11px] text-text-tertiary">
+                  <label htmlFor="message" className="mb-2 block text-xs text-text-secondary">
                     Message
                   </label>
                   <textarea
@@ -138,18 +135,14 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-text-primary px-6 py-3.5 text-sm font-medium text-void transition-transform hover:scale-[1.01] disabled:opacity-70"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-text-primary px-6 py-3.5 text-sm font-medium text-void transition-opacity hover:opacity-85 disabled:opacity-60"
                 >
                   {status === "sending" ? (
                     "Sending..."
                   ) : (
                     <>
-                      Send Message
-                      <ArrowUpRight
-                        size={15}
-                        weight="bold"
-                        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
+                      Send message
+                      <ArrowUpRight size={15} />
                     </>
                   )}
                 </button>
@@ -157,28 +150,27 @@ export default function Contact() {
                 <AnimatePresence>
                   {status === "sent" && (
                     <motion.p
-                      initial={{ opacity: 0, y: -4 }}
-                      animate={{ opacity: 1, y: 0 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       role="status"
-                      className="text-xs text-cyan"
+                      className="text-xs text-accent-ink"
                     >
-                      Message sent — I'll get back to you soon.
+                      Message sent — I'll get back to you soon
                     </motion.p>
                   )}
                   {status === "error" && (
                     <motion.p
-                      initial={{ opacity: 0, y: -4 }}
-                      animate={{ opacity: 1, y: 0 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       role="alert"
-                      className="text-xs text-magenta"
+                      className="text-xs text-danger"
                     >
                       Couldn't send right now — email me directly at{" "}
                       <a href={`mailto:${socials.email}`} className="underline">
                         {socials.email}
                       </a>
-                      .
                     </motion.p>
                   )}
                 </AnimatePresence>

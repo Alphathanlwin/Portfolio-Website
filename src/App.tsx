@@ -10,11 +10,14 @@ import Awards from "@/components/Awards/Awards";
 import Learning from "@/components/Learning/Learning";
 import Contact from "@/components/Contact/Contact";
 import Footer from "@/components/Footer/Footer";
+import { useTheme } from "@/hooks/useTheme";
 
 export default function App() {
+  const [theme, toggleTheme] = useTheme();
+
   return (
-    <div className="relative bg-void bg-noise">
-      <Navbar />
+    <div className="relative bg-void">
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
         <About />
